@@ -2,8 +2,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select
 from app.models.user import User
 
-def create_user(db:Session,email:str,hashed_password:str,role:str="user")->User:
-    user = User(email=email,hashed_password=hashed_password,role=role)
+def create_user(db:Session,full_name:str,email:str,hashed_password:str,role:str="user")->User:
+    user = User(full_name=full_name,email=email,hashed_password=hashed_password,role=role)
     db.add(user)
     db.commit()
     db.refresh(user)

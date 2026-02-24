@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from core.config import settings
+from app.core.config import settings
 
 DATABASE_URL = (
     f"mysql+pymysql://{settings.DB_USER}:"

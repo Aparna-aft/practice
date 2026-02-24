@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routers import auth
+from app.routers import auth, users
 
 app = FastAPI(
     title="Admin Vendor API",
@@ -11,3 +11,4 @@ app.include_router(
     prefix="/auth",
     tags=["Auth"]
 )
+app.include_router(users.router, prefix="/users", tags=["Users"])
