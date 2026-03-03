@@ -3,6 +3,8 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.database.session import get_db
+from app.dependencies.auth import role_required
+from app.models.user import User, UserRole
 from app.schemas.users import UserResponse, UserBase
 from app.crud.users import (
     get_user,
@@ -59,3 +61,9 @@ def remove_user(user_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="User not found")
 
     return {"message": "User deleted successfully"}
+
+@router.get("/user/profile")
+def user_profile(
+    current_user: User = Depends(role_required(UserRole.USER))
+):
+    return {"message": "User Access"}
